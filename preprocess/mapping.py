@@ -60,6 +60,17 @@ RACE_map = {
     8: 'Hispanic'
 }
 
+RACE2011_map = {
+    1: 'White',
+    2: 'Black',
+    3: 'Asian', 
+    4: 'NH/PI', # Native Hawaiian / Pacific Islander 
+    5: 'AI/AN', # American Indian / Alaska Native
+    6: 'Other',
+    7: 'Multiracial',
+    8: 'Hispanic'
+}
+
 EMPLOY_map = {
     1: 'Employed',
     2: 'Self-Employed',
