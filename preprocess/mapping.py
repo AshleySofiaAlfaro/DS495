@@ -6,15 +6,13 @@ YESNO_map = {
 HIGHBP_map = {
     1: 'Yes',
     2: 'Yes', # (Pregnant)
-    3: 'No',
-    4: 'Pre-Hypertensive'
+    3: 'No'
 }
 
 DIABETES_map = {
     1: 'Yes',
     2: 'Yes', # (Pregnant)
-    3: 'No',
-    4: 'Pre-Diabetic'
+    3: 'No'
 }
 
 GENHLTH_map = {
@@ -61,14 +59,14 @@ RACE_map = {
 }
 
 RACE2011_map = {
-    1: 'White',
-    2: 'Black',
-    3: 'Asian', 
-    4: 'NH/PI', # Native Hawaiian / Pacific Islander 
-    5: 'AI/AN', # American Indian / Alaska Native
-    6: 'Other',
-    7: 'Multiracial',
-    8: 'Hispanic'
+    1: 1, # White
+    2: 2, # Black
+    3: 4, # Asian -> Asian
+    4: 5, # NH/PI -> NH/PI
+    5: 3, # AI/AN -> AI/AN
+    6: 6, # Other
+    7: 7, # Multiracial
+    8: 8  # Hispanic
 }
 
 EMPLOY_map = {
