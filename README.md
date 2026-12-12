@@ -62,23 +62,22 @@ To start from the original files, download each year's file (e.g., `LLCP2011.XPT
 
 ## Results
 
-![Research Poster](media/DS495_poster.pdf)
-
-#### Groups with a high prevalence of SCD
+### Groups with a high prevalence of SCD
 - The clusters with the highest prevalence among all adults (18.5%) and non-hypertensive adults (15.4%) were made up of retired adults aged 75+.
 - Among hypertensive adults, the highest-prevalence cluster (27.9%) was made up of employed adults aged 55-64.
 
-#### Factors associated with SCD
-- Depression, general health, and employment status were associated with SCD in every group. Among hypertensive adults, income and heart disease also had small associations.
+### Factors associated with SCD
+- Depression, general health, and employment status were associated with SCD in every group. 
 - Depression had the largest adjusted odds of SCD (OR ≈ 3.5), followed by being unable to work (OR ≈ 2.4), in all groups.
-- Medical cost barriers were more strongly associated with SCD among non-hypertensive adults.
 - Hypertension was associated with SCD before adjustment (OR = 1.32), but not after adjusting for the other factors (OR = 0.94).
 
-#### What this suggests
+### What this suggests
 - The hypertensive adults with a high prevalence of SCD tend to be younger and still working compared to the high-prevalence groups of non-hypertensive adults and all adults.
 - Since the association with hypertension went away after adjustment, other factors probably explain much of the difference.
 - Depression, general health, and employment status were associated with SCD throughout, which suggests that mental health, overall health, and socioeconomic status should be considered alongside SCD in Hawaii.
 - Local clinics and public health programs could consider adding mental health screening and memory check-ins to routine hypertension care, and these should include midlife adults and not only older patients.
+
+You can view the poster [here](media/DS495_poster.pdf)!
 
 ---
 
