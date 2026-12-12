@@ -2,14 +2,9 @@
 
 This project was completed for **DS-495 Data Science Directed Research**. It builds on the analysis I started with the Advanced Computing Student Collaborative (ACSC) @ Pacific.
 
-## Background
+I used survey data from the CDC's Behavioral Risk Factor Surveillance System (BRFSS) to look at who reports subjective cognitive decline (SCD) among adults aged 45 and older in Hawaii. The data covers 19,112 adults from five survey years (2011, 2015, 2017, 2021, and 2023), including 8,887 adults with high blood pressure. I compared adults with and without high blood pressure (and all adults to act as a baseline) across factors like age, income, employment, general health, depression, and other health conditions. Depression, poor general health, and being unable to work were most linked to SCD in every group. High blood pressure on its own was no longer linked to SCD once these other factors were taken into account.
 
-In Hawaii, 18.6% of adults aged 45 and older report subjective cognitive decline (SCD) [[1]](https://www.alz.org/getmedia/a054a039-341e-4503-97a1-44e8be02e942/hawaii-cog-brfss-fact-sheet.pdf).
-
-- Hypertension is a known risk factor for cognitive decline and a major public health concern.
-- In Hawaii, Native Hawaiian, Pacific Islander, and Filipino adults, as well as low-income adults, have high rates of hypertension [[2]](https://www.cdc.gov/heart-disease-and-stroke-data/data-vis/hi-healthy-now.html).
-
-Past research on hypertension and cognitive decline has found mixed results across different populations, so the relationship between them is still not fully understood. Hawaii has a very diverse population that may be underrepresented in national studies, so looking at this relationship locally could help show which factors are linked to SCD among Hawaii adults.
+**Why it matters:** Hypertension is a known risk factor for cognitive decline. In Hawaii, 18.6% of adults aged 45 and older report SCD [[1](https://www.alz.org/getmedia/a054a039-341e-4503-97a1-44e8be02e942/hawaii-cog-brfss-fact-sheet.pdf)]. With Hawaii's diverse population, examining this relationship locally may provide extra insights into factors associated with SCD. 
 
 ---
 
@@ -29,7 +24,7 @@ All of the data comes from the CDC's Behavioral Risk Factor Surveillance System 
 
 | Item | Details |
 |----|----|
-| **Source** | CDC Behavioral Risk Factor Surveillance System (BRFSS), [https://www.cdc.gov/brfss/](https://www.cdc.gov/brfss/) |
+| **Source** | CDC's BRFSS, [https://www.cdc.gov/brfss/](https://www.cdc.gov/brfss/) |
 | **Years / coverage** | 2011, 2015, 2017, 2021, and 2023; Hawaii only; adults aged 45+ |
 | **Unit of observation** | One BRFSS survey respondent |
 | **Sample size** | 19,112 respondents after cleaning (8,887 hypertensive and 10,225 non-hypertensive) |
@@ -54,13 +49,32 @@ To start from the original files, download each year's file (e.g., `LLCP2011.XPT
 [![Python][python-shield]][python-url]
 [![Jupyter][jupyter-shield]][jupyter-url]
 
-- **Descriptive analysis:** Survey-weighted percentages of reported SCD across each factor.
-- **Inferential analysis:** Survey-adjusted (Rao-Scott) chi-square tests and Cramér's V to rank how strongly each factor is associated with SCD, for all adults, hypertensive adults, and non-hypertensive adults.
-- **Machine learning:** K-Modes clustering to find groups of characteristics with a high prevalence of SCD, and survey-weighted logistic regression to estimate adjusted odds ratios.
+**Approach:** I used survey-weighted tests and regression to find which factors are most associated with reported SCD, and clustering to find which groups of characteristics have the highest prevalence. This fits the research questions because the outcome is a yes/no self-report from a complex survey design, so every analysis uses the survey weights. 
+
+- **Descriptive analysis:** Weighted percentages of reported SCD across each of the 19 factors (demographics, health conditions, and overall health and lifestyle), to see who is in the data.
+- **Rao-Scott chi-square and Cramér's V** (Primary RQ and Secondary RQ 1)
+  - Outcome: reported SCD (yes/no).
+  - Predictors: each of the 19 factors, tested one at a time for all adults, hypertensive adults, and non-hypertensive adults.
+  - Evaluation: Benjamini-Hochberg adjusted p-values, with factors ranked by Cramér's V (effect size).
+- **K-Modes clustering** (Secondary RQ 2)
+  - Features: age group, race, income, employment, general health, depression, high cholesterol, heart disease, and physical activity.
+  - Evaluation: cost and silhouette scores for k = 2 to 8, then the profile and weighted SCD percentage of each cluster.
+- **Survey-weighted logistic regression** (Primary RQ and Secondary RQ 1)
+  - Outcome: reported SCD (yes/no).
+  - Predictors: age group, race, sex, employment, depression, high blood pressure, high cholesterol, heart disease, physical activity, medical cost barriers, diabetes, BMI, and smoking.
+  - Evaluation: adjusted odds ratios with 95% confidence intervals, plus crude vs. adjusted odds for hypertension. Separate models were run for hypertensive and non-hypertensive adults.
+
+**Key decisions:**
+- **Missing data:** I set non-response codes (e.g., don't know, refused) to missing and kept adults 45+, since that is who is asked the outcome question. I imputed categorical variables with the mode within each survey year only when 5% or less were missing, and dropped variables with too much missing data (`_PHYS14D`, `_MENT14D`, `BPMEDS1`). I dropped respondents missing the outcome rather than imputing it. The final sample is 19,112 adults (8,887 hypertensive).
+- **Sparse categories:** I combined small categories in Education and Employment. In the logistic regression, I also grouped Black and AI/AN into "Other" and Self-Employed into Employed to avoid very small cells.
+- **Separate groups:** I analyzed hypertensive and non-hypertensive adults separately so I could compare which factors matter in each.
+- **Number of clusters:** I used k = 5 for both groups to get more distinct profiles to compare, even though silhouette scores were higher at smaller k. I treat the clusters as rough profiles.
 
 ---
 
 ## Results
+
+**Poster:** [media/DS495_poster.pdf](media/DS495_poster.pdf)
 
 ### Groups with a high prevalence of SCD
 - The clusters with the highest prevalence among all adults (18.5%) and non-hypertensive adults (15.4%) were made up of retired adults aged 75+.
@@ -76,8 +90,6 @@ To start from the original files, download each year's file (e.g., `LLCP2011.XPT
 - Since the association with hypertension went away after adjustment, other factors probably explain much of the difference.
 - Depression, general health, and employment status were associated with SCD throughout, which suggests that mental health, overall health, and socioeconomic status should be considered alongside SCD in Hawaii.
 - Local clinics and public health programs could consider adding mental health screening and memory check-ins to routine hypertension care, and these should include midlife adults and not only older patients.
-
-You can view the poster [here](media/DS495_poster.pdf)!
 
 ---
 
@@ -100,11 +112,7 @@ DS495/
 │
 ├── data/
 │   ├── raw/                             # parquet versions of the BRFSS files
-│   │   ├── 2011BRFSS.parquet
-│   │   ├── 2015BRFSS.parquet
-│   │   ├── 2017BRFSS.parquet
-│   │   ├── 2021BRFSS.parquet
-│   │   └── 2023BRFSS.parquet
+│   │   
 │   ├── BRFSS_numeric.parquet            # cleaned data (numeric codes)
 │   └── BRFSS_labeled.parquet            # cleaned data (readable labels)
 │
@@ -113,8 +121,8 @@ DS495/
 │   └── methods_flowchart.png            # methodology flowchart
 │
 ├── preprocess/
-│   ├── cleaning.ipynb                   # filtering, missing data, imputation
-│   ├── labeling.ipynb                   # numeric codes to labels
+│   ├── 01_cleaning.ipynb                # filtering, missing data, imputation
+│   ├── 02_labeling.ipynb                # numeric codes to labels
 │   └── mapping.py                       # recoding dictionaries
 │
 ├── README.md                            # project overview
