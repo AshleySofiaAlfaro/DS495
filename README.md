@@ -1,57 +1,154 @@
 # Factors Associated with Cognitive Decline Among Hypertensive Adults in Hawaii
 
-This project is completed as part of the **DS-495** Data Science Directed Research course, expanding upon the analysis I did for the Advanced Computing Student Collaborative (ACSC) @ Pacific.
+This project was completed for **DS-495** (Data Science Directed Research). It builds on the analysis I started with the Advanced Computing Student Collaborative (ACSC) @ Pacific.
+
+## Background
+
+In Hawaii, 18.6% of adults aged 45 and older report subjective cognitive decline (SCD), which is self-reported confusion or memory loss that is happening more often or getting worse.
+
+- Hypertension is a known risk factor for cognitive decline and a major public health concern.
+- In Hawaii, Native Hawaiian, Pacific Islander, and Filipino adults, as well as low-income adults, have high rates of hypertension.
+
+Past research on hypertension and cognitive decline has found mixed results across different populations, so the relationship between them is still not fully understood. Hawaii has a very diverse population that may be underrepresented in national studies, so looking at this relationship locally could help show which factors are linked to SCD among Hawaii adults.
 
 ---
 
 ## Research Questions
-**Primary**: What factors are most associated with reported cognitive decline among hypertensive adults in Hawaii?
+
+**Primary:** Which factors are most associated with reported SCD among hypertensive adults in Hawaii?
 
 **Secondary:**
-1. Do the most associated factors with reported cognitive decline differ by hypertension status?
-2. What group of characteristics have a high prevalence of reported cognitive decline?
+1. Do the factors most associated with SCD differ by hypertension status?
+2. Which groups of characteristics have a high prevalence of SCD?
 
 ---
 
 ## Data
-All data used is from the CDC's Behavioral Risk Factor Surveillance System (BRFSS). For the purposes of this project, I only analyzed the survey years that had variables for both hypertension status and cognitive decline, which are are 2011, 2015, 2017, 2021, and 2023.  
+
+All of the data comes from the CDC's Behavioral Risk Factor Surveillance System (BRFSS). I only used the survey years that included questions on both hypertension and cognitive decline: **2011, 2015, 2017, 2021, and 2023**.
 
 ### Data Access
 
-BRFSS data is publicly available through the CDC: [https://www.cdc.gov/brfss/](https://www.cdc.gov/brfss/)
+BRFSS data is publicly available from the CDC: [https://www.cdc.gov/brfss/](https://www.cdc.gov/brfss/)
 
-The original survey data are in SAS Transport (.XPT) format. Due to file size exceeding 1 GB each, I am unable to push those files to the repository.
+The original survey files (.XPT) are too large to upload to this repository. Instead, parquet versions of each year are included in the `data/raw/` folder.
+
+---
 
 ## Methods
 
-![Methodology Flowchart](media/DS495-methods.png)
+- **Cleaning and labeling:** filtered to Hawaii adults aged 45+, matched variable names across survey years, handled missing data, and converted numeric codes into readable labels.
+- **Descriptive analysis:** survey-weighted percentages of reported SCD across each factor.
+- **Inferential analysis:** survey-adjusted (Rao-Scott) chi-square tests and Cramér's V to rank how strongly each factor is associated with SCD, for all adults, hypertensive adults, and non-hypertensive adults.
+- **Machine learning:** K-Modes clustering to find groups of characteristics with a high prevalence of SCD, and survey-weighted logistic regression to estimate adjusted odds ratios.
+
+[![VS Code][vscode-shield]][vscode-url]
+[![Python][python-shield]][python-url]
+[![Jupyter][jupyter-shield]][jupyter-url]
+
+![Methodology Flowchart](media/methods_flowchart.png)
+
+---
 
 ## Results
 
-Depression, general health, and employment status were consistently associated with cognitive decline.
+### Groups with a high prevalence of SCD
+- The clusters with the highest prevalence among all adults (18.5%) and non-hypertensive adults (15.4%) were made up of retired adults aged 75+.
+- Among hypertensive adults, the highest-prevalence cluster (27.9%) was made up of employed adults aged 55-64.
+
+### Factors associated with SCD
+- Depression, general health, and employment status were associated with SCD in every group. Among hypertensive adults, income and heart disease also had small associations.
+- Depression had the largest adjusted odds of SCD (OR ≈ 3.5), followed by being unable to work (OR ≈ 2.4), in all groups.
+- Medical cost barriers were more strongly associated with SCD among non-hypertensive adults.
+- Hypertension was associated with SCD before adjustment (OR = 1.32), but not after adjusting for the other factors (OR = 0.94).
+
+### What this suggests
+- The hypertensive adults with a high prevalence of SCD tend to be younger and still working compared to the high-prevalence groups of non-hypertensive adults and all adults.
+- Since the association with hypertension went away after adjustment, other factors probably explain much of the difference.
+- Depression, general health, and employment status were associated with SCD throughout, which suggests that mental health, overall health, and socioeconomic status should be considered alongside SCD in Hawaii.
+- Local clinics and public health programs could consider adding mental health screening and memory check-ins to routine hypertension care, and these should include midlife adults and not only older patients.
+
+---
 
 ## Limitations
 
+When reading these results, keep in mind that:
+1. Some demographic and cluster groups have small sample sizes, which can make their estimates less stable.
+2. BRFSS is self-reported, so the results may be affected by recall and reporting bias.
+3. The data is cross-sectional, so the results show associations and not causes.
+
+---
+
 ## Repository Structure
+
+```text
+DS495/
+├── analysis/
+│   ├── 01_inferential_statistics.ipynb
+│   └── 02_machine_learning.ipynb 
+│
+├── data/
+│   ├── raw/     
+│   │   ├── 2011BRFSS.parquet
+│   │   ├── 2015BRFSS.parquet
+│   │   ├── 2017BRFSS.parquet
+│   │   ├── 2021BRFSS.parquet
+│   │   └── 2023BRFSS.parquet
+│   ├── BRFSS_numeric.parquet    
+│   └── BRFSS_labeled.parquet 
+│
+├── media/
+│   ├── DS495_poster.pdf 
+│   └── methods_flowchart.png
+│
+├── preprocess/
+│   ├── cleaning.ipynb 
+│   ├── labeling.ipynb  
+│   └── mapping.py 
+│
+├── README.md
+└── requirements.txt
+```
+
+---
 
 ## How to Reproduce
 
-Clone repository
+**1. Clone the repository**
 
 ```bash
-git clone https://github.com/AshleySofiaAlfaro/DS495/tree/main
+git clone https://github.com/AshleySofiaAlfaro/DS495.git
 cd DS495
 ```
 
-Create and acitivate a virtual environment
+**2. Create and activate a virtual environment**
 
 ```bash
 python -m venv venv
 source venv/bin/activate   # On Windows, use: venv\Scripts\activate
 ```
 
-Install dependencies
+**3. Install the dependencies**
 
 ```bash
 pip install -r requirements.txt
 ```
+
+**4. Run the notebooks in this order**
+
+1. `preprocess/cleaning.ipynb`
+2. `preprocess/labeling.ipynb`
+3. `analysis/01_inferential_statistics.ipynb`
+4. `analysis/02_machine_learning.ipynb`
+
+The cleaned data files are already included in `data/`, so you can also skip straight to the notebooks in `analysis/`. Select the virtual environment you just created as the kernel when you open them.
+
+> **Note:** The static plots are exported with `kaleido`, which needs Chrome or Chromium installed. If you get an error when a plot is displayed, run `plotly_get_chrome` in your terminal.
+
+<!-- Badges -->
+[vscode-shield]: https://img.shields.io/badge/visual%20studio%20code-0085D0?style=for-the-badge
+[vscode-url]: https://code.visualstudio.com/
+[python-shield]: https://img.shields.io/badge/python-306998?style=for-the-badge&logo=python&logoColor=ffffff
+[python-url]: https://www.python.org/
+[jupyter-shield]: https://img.shields.io/badge/jupyter-fc722d?style=for-the-badge&logo=jupyter&logoColor=ffffff
+[jupyter-url]: https://jupyter.org/
