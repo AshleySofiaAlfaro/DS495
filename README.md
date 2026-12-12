@@ -43,33 +43,30 @@ To start from the original files, download each year's file (e.g., `LLCP2011.XPT
 
 ## Methods
 
+**Approach:** The goal is to find which factors are associated with SCD, not to predict who will have it, so I used Chi-square and Cramer's V, odds ratios, and clustering. Each analysis was run for all adults, hypertensive adults, and non-hypertensive adults so I could compare them.
+
+| Technique | Answers | Outcome | Predictors | Evaluation |
+|----|----|----|----|----|
+| Weighted percentages | Context for all questions | SCD (yes/no) | 19 factors (demographics, health conditions, overall health and lifestyle) | % with SCD in each category |
+| Chi-square + Cramér's V | Primary RQ, Secondary RQ 1 | SCD (yes/no) | Same 19 factors | p < 0.05 for significance; Cramér's V for strength |
+| K-Modes clustering | Secondary RQ 2 | None (unsupervised) | Age, race, income, employment, general health, depression, high cholesterol, heart disease, physical activity (plus high blood pressure for all adults) | Profile and % with SCD of each cluster |
+| Logistic regression | Primary RQ, Secondary RQ 1 | SCD (yes/no) | Age, race, sex, employment, depression, high blood pressure, high cholesterol, heart disease, physical activity, medical cost barriers, diabetes, BMI, smoking | Odds ratios with 95% CIs |
+
 ![Methodology Flowchart](media/methods_flowchart.png)
 
 [![VS Code][vscode-shield]][vscode-url]
 [![Python][python-shield]][python-url]
 [![Jupyter][jupyter-shield]][jupyter-url]
 
-**Approach:** The goal is to find which factors are associated with SCD, not to predict who will have it, so I used association methods (tests, odds ratios) and clustering instead of a predictive model with a train/test split. I first described the data, then tested and ranked each factor, then used clustering to find high-prevalence groups and logistic regression to estimate adjusted effects. Everything was run separately for all adults, hypertensive adults, and non-hypertensive adults so I could compare them.
-
-| Model / technique | What it answered | Outcome | Predictors / features | How it was evaluated |
-|----|----|----|----|----|
-| Survey-weighted percentages | Context for all questions | Reported SCD (yes/no) | 19 factors (demographics and socioeconomic status, health conditions, overall health and lifestyle) | Weighted % of SCD within each category (descriptive only) |
-| Rao-Scott chi-square + Cramér's V | Primary RQ, Secondary RQ 1 | Reported SCD (yes/no) | Same 19 factors | Adjusted p-values (< 0.05) for significance; Cramér's V for strength; factors ranked by V |
-| K-Modes clustering | Secondary RQ 2 | None (unsupervised) | Age group, race, income, employment, general health, depression, high cholesterol, heart disease, physical activity | Cost and silhouette scores for k = 2 to 8; profile and weighted % SCD of each cluster |
-| Survey-weighted logistic regression | Primary RQ, Secondary RQ 1 | Reported SCD (yes/no) | Age group, race, sex, employment, depression, high blood pressure, high cholesterol, heart disease, physical activity, medical cost barriers, diabetes, BMI, smoking | Adjusted odds ratios with 95% CIs and p-values; crude vs. adjusted odds ratio for hypertension |
-
 **Key decisions:**
-- **Survey weights and design:** BRFSS has a complex survey design, so all percentages use the survey weights, and the tests and models use the strata and PSUs for standard errors. Subgroups were analyzed with the full survey design kept in.
-- **Age 45+:** The cognitive decline question is only asked of adults 45 and older.
-- **Missing data:** Respondents missing the outcome were dropped, since the missing responses were not concentrated in one group and the outcome can't be reasonably filled in. Categorical predictors were filled in with the mode within each survey year only when 5% or less was missing. Variables with too much missing data (`_PHYS14D`, `_MENT14D`, `BPMEDS1`) were dropped, and remaining incomplete rows were removed (final n = 19,112).
-- **Sparse categories:** Small education and unemployment categories were combined. Race was kept separate in the descriptive analysis and tests, but Black and AI/AN were combined into "Other" in the logistic models, which are split by hypertension status.
-- **Choice of k:** I used k = 5 for both groups, chosen separately for hypertensive and non-hypertensive adults. Silhouette scores were low (about 0.08 to 0.09 at k = 5), so the clusters are rough profiles and not clearly separated groups.
+- **Survey design:** BRFSS has a complex survey design, so all results use the survey weights (and the survey strata and PSUs for the tests and models) to represent adults in Hawaii. Only adults 45+ are included, since that is who is asked the cognitive decline question.
+- **Missing data:** Respondents missing the outcome were dropped, since it can't be reasonably filled in and wasn't missing from one group. Categorical predictors with 5% or less missing were filled in with the most common answer within each survey year. Variables with too much missing data were dropped, and the remaining incomplete rows were removed (final n = 19,112).
+- **Combined categories:** Small categories (e.g., education, unemployment) were combined. Black and AI/AN were only combined into "Other" in the logistic models.
+- **Number of clusters:** I used k = 4 for all adults and k = 5 for the other two groups. Silhouette scores were low, so the clusters are rough profiles and not clearly separated groups.
 
 ---
 
 ## Results
-
-**Poster:** [media/DS495_poster.pdf](media/DS495_poster.pdf)
 
 ### Groups with a high prevalence of SCD
 - The clusters with the highest prevalence among all adults (18.5%) and non-hypertensive adults (15.4%) were made up of retired adults aged 75+.
@@ -85,6 +82,8 @@ To start from the original files, download each year's file (e.g., `LLCP2011.XPT
 - Since the association with hypertension went away after adjustment, other factors probably explain much of the difference.
 - Depression, general health, and employment status were associated with SCD throughout, which suggests that mental health, overall health, and socioeconomic status should be considered alongside SCD in Hawaii.
 - Local clinics and public health programs could consider adding mental health screening and memory check-ins to routine hypertension care, and these should include midlife adults and not only older patients.
+
+**Poster:** [media/DS495_poster.pdf](media/DS495_poster.pdf)
 
 ---
 
