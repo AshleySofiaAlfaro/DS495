@@ -62,6 +62,8 @@ To start from the original files, download each year's file (e.g., `LLCP2011.XPT
 
 ## Results
 
+![Research Poster](media/DS495_poster.pdf)
+
 #### Groups with a high prevalence of SCD
 - The clusters with the highest prevalence among all adults (18.5%) and non-hypertensive adults (15.4%) were made up of retired adults aged 75+.
 - Among hypertensive adults, the highest-prevalence cluster (27.9%) was made up of employed adults aged 55-64.
@@ -154,6 +156,10 @@ pip install -r requirements.txt
 The cleaned data files are already included in `data/`, so you can also skip straight to the notebooks in `analysis/`. Select the virtual environment you just created as the kernel when you open them.
 
 > **Note:** The static plots are exported with `kaleido`, which needs Chrome or Chromium installed. If you get an error when a plot is displayed, run `plotly_get_chrome` in your terminal.
+
+## Acknowledgements
+
+A huge thank you to my DS-495 professor, Dr. Amber Camp, for all the feedback and assistance! I would also like to thank the CDC BRFSS program for providing the data, and to ACSC for serving as the foundation for this project.
 
 <!-- Badges -->
 [vscode-shield]: https://img.shields.io/badge/visual%20studio%20code-0085D0?style=for-the-badge
