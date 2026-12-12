@@ -49,26 +49,21 @@ To start from the original files, download each year's file (e.g., `LLCP2011.XPT
 [![Python][python-shield]][python-url]
 [![Jupyter][jupyter-shield]][jupyter-url]
 
-**Approach:** I used survey-weighted tests and regression to find which factors are most associated with reported SCD, and clustering to find which groups of characteristics have the highest prevalence. This fits the research questions because the outcome is a yes/no self-report from a complex survey design, so every analysis uses the survey weights. 
+**Approach:** The goal is to find which factors are associated with SCD, not to predict who will have it, so I used association methods (tests, odds ratios) and clustering instead of a predictive model with a train/test split. I first described the data, then tested and ranked each factor, then used clustering to find high-prevalence groups and logistic regression to estimate adjusted effects. Everything was run separately for all adults, hypertensive adults, and non-hypertensive adults so I could compare them.
 
-- **Descriptive analysis:** Weighted percentages of reported SCD across each of the 19 factors (demographics, health conditions, and overall health and lifestyle), to see who is in the data.
-- **Rao-Scott chi-square and Cramér's V** (Primary RQ and Secondary RQ 1)
-  - Outcome: reported SCD (yes/no).
-  - Predictors: each of the 19 factors, tested one at a time for all adults, hypertensive adults, and non-hypertensive adults.
-  - Evaluation: Benjamini-Hochberg adjusted p-values, with factors ranked by Cramér's V (effect size).
-- **K-Modes clustering** (Secondary RQ 2)
-  - Features: age group, race, income, employment, general health, depression, high cholesterol, heart disease, and physical activity.
-  - Evaluation: cost and silhouette scores for k = 2 to 8, then the profile and weighted SCD percentage of each cluster.
-- **Survey-weighted logistic regression** (Primary RQ and Secondary RQ 1)
-  - Outcome: reported SCD (yes/no).
-  - Predictors: age group, race, sex, employment, depression, high blood pressure, high cholesterol, heart disease, physical activity, medical cost barriers, diabetes, BMI, and smoking.
-  - Evaluation: adjusted odds ratios with 95% confidence intervals, plus crude vs. adjusted odds for hypertension. Separate models were run for hypertensive and non-hypertensive adults.
+| Model / technique | What it answered | Outcome | Predictors / features | How it was evaluated |
+|----|----|----|----|----|
+| Survey-weighted percentages | Context for all questions | Reported SCD (yes/no) | 19 factors (demographics and socioeconomic status, health conditions, overall health and lifestyle) | Weighted % of SCD within each category (descriptive only) |
+| Rao-Scott chi-square + Cramér's V | Primary RQ, Secondary RQ 1 | Reported SCD (yes/no) | Same 19 factors | Adjusted p-values (< 0.05) for significance; Cramér's V for strength; factors ranked by V |
+| K-Modes clustering | Secondary RQ 2 | None (unsupervised) | Age group, race, income, employment, general health, depression, high cholesterol, heart disease, physical activity | Cost and silhouette scores for k = 2 to 8; profile and weighted % SCD of each cluster |
+| Survey-weighted logistic regression | Primary RQ, Secondary RQ 1 | Reported SCD (yes/no) | Age group, race, sex, employment, depression, high blood pressure, high cholesterol, heart disease, physical activity, medical cost barriers, diabetes, BMI, smoking | Adjusted odds ratios with 95% CIs and p-values; crude vs. adjusted odds ratio for hypertension |
 
 **Key decisions:**
-- **Missing data:** I set non-response codes (e.g., don't know, refused) to missing and kept adults 45+, since that is who is asked the outcome question. I imputed categorical variables with the mode within each survey year only when 5% or less were missing, and dropped variables with too much missing data (`_PHYS14D`, `_MENT14D`, `BPMEDS1`). I dropped respondents missing the outcome rather than imputing it. The final sample is 19,112 adults (8,887 hypertensive).
-- **Sparse categories:** I combined small categories in Education and Employment. In the logistic regression, I also grouped Black and AI/AN into "Other" and Self-Employed into Employed to avoid very small cells.
-- **Separate groups:** I analyzed hypertensive and non-hypertensive adults separately so I could compare which factors matter in each.
-- **Number of clusters:** I used k = 5 for both groups to get more distinct profiles to compare, even though silhouette scores were higher at smaller k. I treat the clusters as rough profiles.
+- **Survey weights and design:** BRFSS has a complex survey design, so all percentages use the survey weights, and the tests and models use the strata and PSUs for standard errors. Subgroups were analyzed with the full survey design kept in.
+- **Age 45+:** The cognitive decline question is only asked of adults 45 and older.
+- **Missing data:** Respondents missing the outcome were dropped, since the missing responses were not concentrated in one group and the outcome can't be reasonably filled in. Categorical predictors were filled in with the mode within each survey year only when 5% or less was missing. Variables with too much missing data (`_PHYS14D`, `_MENT14D`, `BPMEDS1`) were dropped, and remaining incomplete rows were removed (final n = 19,112).
+- **Sparse categories:** Small education and unemployment categories were combined. Race was kept separate in the descriptive analysis and tests, but Black and AI/AN were combined into "Other" in the logistic models, which are split by hypertension status.
+- **Choice of k:** I used k = 5 for both groups, chosen separately for hypertensive and non-hypertensive adults. Silhouette scores were low (about 0.08 to 0.09 at k = 5), so the clusters are rough profiles and not clearly separated groups.
 
 ---
 
