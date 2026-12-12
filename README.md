@@ -37,16 +37,15 @@ The original survey files (.XPT) are too large to upload to this repository. Ins
 
 ## Methods
 
-- **Cleaning and labeling:** filtered to Hawaii adults aged 45+, matched variable names across survey years, handled missing data, and converted numeric codes into readable labels.
-- **Descriptive analysis:** survey-weighted percentages of reported SCD across each factor.
-- **Inferential analysis:** survey-adjusted (Rao-Scott) chi-square tests and Cramér's V to rank how strongly each factor is associated with SCD, for all adults, hypertensive adults, and non-hypertensive adults.
-- **Machine learning:** K-Modes clustering to find groups of characteristics with a high prevalence of SCD, and survey-weighted logistic regression to estimate adjusted odds ratios.
+![Methodology Flowchart](media/methods_flowchart.png)
 
 [![VS Code][vscode-shield]][vscode-url]
 [![Python][python-shield]][python-url]
 [![Jupyter][jupyter-shield]][jupyter-url]
 
-![Methodology Flowchart](media/methods_flowchart.png)
+- **Descriptive analysis:** Survey-weighted percentages of reported SCD across each factor.
+- **Inferential analysis:** Survey-adjusted (Rao-Scott) chi-square tests and Cramér's V to rank how strongly each factor is associated with SCD, for all adults, hypertensive adults, and non-hypertensive adults.
+- **Machine learning:** K-Modes clustering to find groups of characteristics with a high prevalence of SCD, and survey-weighted logistic regression to estimate adjusted odds ratios.
 
 ---
 
@@ -109,6 +108,22 @@ DS495/
 ├── README.md
 └── requirements.txt
 ```
+
+- **`analysis/`**: The main analysis notebooks. Look here for the results.
+  - `01_inferential_statistics.ipynb`: Descriptive analysis (weighted prevalence of SCD by each factor), survey-adjusted chi-square tests, and Cramér's V. Start here to see which factors are most associated with SCD and how they differ by hypertension status.
+  - `02_machine_learning.ipynb`: K-Modes clustering for the groups with a high prevalence of SCD, and survey-weighted logistic regression for the adjusted odds ratios.
+- **`data/`**: All of the datasets.
+  - `raw/`: parquet versions of the original BRFSS survey files for each year (2011, 2015, 2017, 2021, and 2023).
+  - `BRFSS_numeric.parquet`: Cleaned Hawaii data for adults 45+, with the original numeric codes. This is the output of `cleaning.ipynb`.
+  - `BRFSS_labeled.parquet`: The same data with readable labels and column names. This is the file used in the analysis notebooks.
+- **`media/`**: Visuals for the project.
+  - `DS495_poster.pdf`: My research poster
+  - `methods_flowchart.png`: The methodology flowchart shown in the Methods section.
+- **`preprocess/`**: Everything used to get from the raw data to the analysis-ready data. Look here to see how the data was cleaned.
+  - `cleaning.ipynb`: Filtering to Hawaii adults 45+, matching variable names across years, and handling missing data.
+  - `labeling.ipynb`: Turning the numeric codes into readable labels.
+  - `mapping.py`: The dictionaries used for recoding and labeling.
+- **`requirements.txt`**: Python packages needed to run the notebooks (see How to Reproduce).
 
 ---
 
