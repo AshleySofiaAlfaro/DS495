@@ -4,10 +4,10 @@ This project was completed for **DS-495 Data Science Directed Research**. It bui
 
 ## Background
 
-In Hawaii, 18.6% of adults aged 45 and older report subjective cognitive decline (SCD).
+In Hawaii, 18.6% of adults aged 45 and older report subjective cognitive decline (SCD) [[1]](https://www.alz.org/getmedia/a054a039-341e-4503-97a1-44e8be02e942/hawaii-cog-brfss-fact-sheet.pdf).
 
 - Hypertension is a known risk factor for cognitive decline and a major public health concern.
-- In Hawaii, Native Hawaiian, Pacific Islander, and Filipino adults, as well as low-income adults, have high rates of hypertension.
+- In Hawaii, Native Hawaiian, Pacific Islander, and Filipino adults, as well as low-income adults, have high rates of hypertension [[2]](https://www.cdc.gov/heart-disease-and-stroke-data/data-vis/hi-healthy-now.html).
 
 Past research on hypertension and cognitive decline has found mixed results across different populations, so the relationship between them is still not fully understood. Hawaii has a very diverse population that may be underrepresented in national studies, so looking at this relationship locally could help show which factors are linked to SCD among Hawaii adults.
 
