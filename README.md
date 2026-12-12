@@ -1,10 +1,10 @@
 # Factors Associated with Cognitive Decline Among Hypertensive Adults in Hawaii
 
-This project was completed for **DS-495** (Data Science Directed Research). It builds on the analysis I started with the Advanced Computing Student Collaborative (ACSC) @ Pacific.
+This project was completed for **DS-495 Data Science Directed Research**. It builds on the analysis I started with the Advanced Computing Student Collaborative (ACSC) @ Pacific.
 
 ## Background
 
-In Hawaii, 18.6% of adults aged 45 and older report subjective cognitive decline (SCD), which is self-reported confusion or memory loss that is happening more often or getting worse.
+In Hawaii, 18.6% of adults aged 45 and older report subjective cognitive decline (SCD).
 
 - Hypertension is a known risk factor for cognitive decline and a major public health concern.
 - In Hawaii, Native Hawaiian, Pacific Islander, and Filipino adults, as well as low-income adults, have high rates of hypertension.
@@ -25,13 +25,24 @@ Past research on hypertension and cognitive decline has found mixed results acro
 
 ## Data
 
-All of the data comes from the CDC's Behavioral Risk Factor Surveillance System (BRFSS). I only used the survey years that included questions on both hypertension and cognitive decline: **2011, 2015, 2017, 2021, and 2023**.
+All of the data comes from the CDC's Behavioral Risk Factor Surveillance System (BRFSS). I only used the survey years that included questions on both hypertension and cognitive decline.
 
-### Data Access
+| Item | Details |
+|----|----|
+| **Source** | CDC Behavioral Risk Factor Surveillance System (BRFSS), [https://www.cdc.gov/brfss/](https://www.cdc.gov/brfss/) |
+| **Years / coverage** | 2011, 2015, 2017, 2021, and 2023; Hawaii only; adults aged 45+ |
+| **Unit of observation** | One BRFSS survey respondent |
+| **Sample size** | 19,112 respondents after cleaning (8,887 hypertensive and 10,225 non-hypertensive) |
+| **Outcome** | Self-reported subjective cognitive decline (`Cog_Decline`: yes or no), based on confusion or memory loss that is happening more often or getting worse in the past 12 months |
+| **Predictors** | 19 factors in three groups:<br>**Demographics and socioeconomic status:** age, sex, race, education, employment, income, health insurance, medical cost barriers<br>**Health conditions:** diabetes, high cholesterol, heart attack, heart disease, stroke<br>**Overall health and lifestyle:** general health, physical activity, BMI, smoking, heavy drinking, depression |
+| **Grouping variable** | Hypertension status (`High_BP`), used to run analyses separately for hypertensive and non-hypertensive adults |
+| **Survey design variables** | Survey weight (`LLCPWT`), stratum, and primary sampling unit (`PSU`), used to account for BRFSS's complex survey design |
 
-BRFSS data is publicly available from the CDC: [https://www.cdc.gov/brfss/](https://www.cdc.gov/brfss/)
+### Data Availability
 
-The original survey files (.XPT) are too large to upload to this repository. Instead, parquet versions of each year are included in the `data/raw/` folder.
+**Included:** The original BRFSS survey files (`.XPT`) are too large to upload to this repository, so parquet versions of each year are included in `data/raw/`, along with the cleaned datasets (`BRFSS_numeric.parquet` and `BRFSS_labeled.parquet`) in `data/`. BRFSS is a public CDC dataset, so these files may be shared under the CDC's terms of use for BRFSS data: [https://www.cdc.gov/brfss/](https://www.cdc.gov/brfss/).
+
+To start from the original files, download each year's file (e.g., `LLCP2011.XPT`) from the CDC link above and save it in `data/raw/`. The first cell of `preprocess/cleaning.ipynb` converts each `.XPT` file to the parquet format used in this project.
 
 ---
 
@@ -51,17 +62,17 @@ The original survey files (.XPT) are too large to upload to this repository. Ins
 
 ## Results
 
-### Groups with a high prevalence of SCD
+#### Groups with a high prevalence of SCD
 - The clusters with the highest prevalence among all adults (18.5%) and non-hypertensive adults (15.4%) were made up of retired adults aged 75+.
 - Among hypertensive adults, the highest-prevalence cluster (27.9%) was made up of employed adults aged 55-64.
 
-### Factors associated with SCD
+#### Factors associated with SCD
 - Depression, general health, and employment status were associated with SCD in every group. Among hypertensive adults, income and heart disease also had small associations.
 - Depression had the largest adjusted odds of SCD (OR ≈ 3.5), followed by being unable to work (OR ≈ 2.4), in all groups.
 - Medical cost barriers were more strongly associated with SCD among non-hypertensive adults.
 - Hypertension was associated with SCD before adjustment (OR = 1.32), but not after adjusting for the other factors (OR = 0.94).
 
-### What this suggests
+#### What this suggests
 - The hypertensive adults with a high prevalence of SCD tend to be younger and still working compared to the high-prevalence groups of non-hypertensive adults and all adults.
 - Since the association with hypertension went away after adjustment, other factors probably explain much of the difference.
 - Depression, general health, and employment status were associated with SCD throughout, which suggests that mental health, overall health, and socioeconomic status should be considered alongside SCD in Hawaii.
@@ -83,47 +94,31 @@ When reading these results, keep in mind that:
 ```text
 DS495/
 ├── analysis/
-│   ├── 01_inferential_statistics.ipynb
-│   └── 02_machine_learning.ipynb 
+│   ├── 01_inferential_statistics.ipynb  # descriptive stats, chi-square, Cramér's V
+│   └── 02_machine_learning.ipynb        # K-Modes clustering, logistic regression
 │
 ├── data/
-│   ├── raw/     
+│   ├── raw/                             # parquet versions of the BRFSS files
 │   │   ├── 2011BRFSS.parquet
 │   │   ├── 2015BRFSS.parquet
 │   │   ├── 2017BRFSS.parquet
 │   │   ├── 2021BRFSS.parquet
 │   │   └── 2023BRFSS.parquet
-│   ├── BRFSS_numeric.parquet    
-│   └── BRFSS_labeled.parquet 
+│   ├── BRFSS_numeric.parquet            # cleaned data (numeric codes)
+│   └── BRFSS_labeled.parquet            # cleaned data (readable labels)
 │
 ├── media/
-│   ├── DS495_poster.pdf 
-│   └── methods_flowchart.png
+│   ├── DS495_poster.pdf                 # research poster
+│   └── methods_flowchart.png            # methodology flowchart
 │
 ├── preprocess/
-│   ├── cleaning.ipynb 
-│   ├── labeling.ipynb  
-│   └── mapping.py 
+│   ├── cleaning.ipynb                   # filtering, missing data, imputation
+│   ├── labeling.ipynb                   # numeric codes to labels
+│   └── mapping.py                       # recoding dictionaries
 │
-├── README.md
-└── requirements.txt
+├── README.md                            # project overview
+└── requirements.txt                     # Python dependencies
 ```
-
-- **`analysis/`**: The main analysis notebooks. Look here for the results.
-  - `01_inferential_statistics.ipynb`: Descriptive analysis (weighted prevalence of SCD by each factor), survey-adjusted chi-square tests, and Cramér's V. Start here to see which factors are most associated with SCD and how they differ by hypertension status.
-  - `02_machine_learning.ipynb`: K-Modes clustering for the groups with a high prevalence of SCD, and survey-weighted logistic regression for the adjusted odds ratios.
-- **`data/`**: All of the datasets.
-  - `raw/`: parquet versions of the original BRFSS survey files for each year (2011, 2015, 2017, 2021, and 2023).
-  - `BRFSS_numeric.parquet`: Cleaned Hawaii data for adults 45+, with the original numeric codes. This is the output of `cleaning.ipynb`.
-  - `BRFSS_labeled.parquet`: The same data with readable labels and column names. This is the file used in the analysis notebooks.
-- **`media/`**: Visuals for the project.
-  - `DS495_poster.pdf`: My research poster
-  - `methods_flowchart.png`: The methodology flowchart shown in the Methods section.
-- **`preprocess/`**: Everything used to get from the raw data to the analysis-ready data. Look here to see how the data was cleaned.
-  - `cleaning.ipynb`: Filtering to Hawaii adults 45+, matching variable names across years, and handling missing data.
-  - `labeling.ipynb`: Turning the numeric codes into readable labels.
-  - `mapping.py`: The dictionaries used for recoding and labeling.
-- **`requirements.txt`**: Python packages needed to run the notebooks (see How to Reproduce).
 
 ---
 
